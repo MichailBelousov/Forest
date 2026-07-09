@@ -54,7 +54,7 @@ export class ParasiteManager {
           chance *= 0.5;
           const distToHub = Math.hypot(cell.x - hub.x, cell.y - hub.y);
           if (distToHub <= 1.5) {
-            chance *= 0.25; // сильное снижение шанса, но не блокировка
+            chance *= 0.25;
           }
         }
         if (Math.random() > chance) return;

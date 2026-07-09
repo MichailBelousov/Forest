@@ -1,4 +1,3 @@
-// src/simulation/engine/Hub.js
 
 export class Hub {
   constructor(x, y) {
@@ -81,7 +80,6 @@ export class Hub {
     return cellsToKill.length;
   }
 
-  // Активное лечение (при активной защите): до 2 клеток за тик, бесплатно
   healNearbyCells(tree) {
     if (!this.defenseActive) return;
     const nearbyInfected = tree.cells.filter(c =>
@@ -97,14 +95,12 @@ export class Hub {
     }
   }
 
-  // Пассивное лечение (всегда, если есть сахар): до 2 клеток за тик, цена 0.1 сахара за клетку
   passiveHeal(tree) {
     const costPerCell = 0.1;
     const nearbyInfected = tree.cells.filter(c =>
       c.alive && c.infected &&
       Math.hypot(c.x - this.x, c.y - this.y) <= 1.5
     );
-    // случайный порядок, чтобы лечить разные клетки
     for (let i = nearbyInfected.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [nearbyInfected[i], nearbyInfected[j]] = [nearbyInfected[j], nearbyInfected[i]];
@@ -116,7 +112,7 @@ export class Hub {
         nearbyInfected[i].infected = false;
         healed++;
       } else {
-        break; // нет ресурсов – останавливаемся
+        break;
       }
     }
     return healed;

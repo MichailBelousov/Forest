@@ -128,11 +128,8 @@ export class World {
   }
 
   tick() {
-    // Обновление деревьев (передаём ссылку на грибницу для обмена ресурсами)
     this.trees.forEach(tree => tree.update(this.grid, (x, y) => this.isCellFree(x, y), this.fungusNetwork));
     this.trees = this.trees.filter(tree => tree.cells.length > 0);
-
-    // Удаление каналов/кончиков погибших хабов
     const aliveHubSet = new Set(this.trees.map(t => t.hub));
     this.fungusNetwork.channels = this.fungusNetwork.channels.filter(
       ch => aliveHubSet.has(ch.fromHub) && aliveHubSet.has(ch.toHub)

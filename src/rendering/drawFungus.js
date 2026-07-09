@@ -1,6 +1,5 @@
 export function drawFungus(ctx, channels, growingTips, canalSpores, cellSize) {
   ctx.save();
-  // Готовые каналы
   if (channels && channels.length > 0) {
     ctx.strokeStyle = '#FFD700';
     ctx.lineWidth = 2;
@@ -19,8 +18,6 @@ export function drawFungus(ctx, channels, growingTips, canalSpores, cellSize) {
       ctx.stroke();
     });
   }
-
-  // Растущие кончики (оранжевый пунктир)
   if (growingTips && growingTips.length > 0) {
     ctx.strokeStyle = '#FFA500';
     ctx.lineWidth = 2;
@@ -41,8 +38,6 @@ export function drawFungus(ctx, channels, growingTips, canalSpores, cellSize) {
     });
     ctx.setLineDash([]);
   }
-
-  // Споры в каналах (красные точки)
   if (canalSpores && canalSpores.length > 0) {
     ctx.fillStyle = '#FF0000';
     canalSpores.forEach(spore => {

@@ -87,7 +87,6 @@ export class Tree {
       if (removed > 0) {
         hub.deactivateDefense();
         hub.infectionLevel = Math.min(hub.infectionLevel, 0.3);
-        // После листопада сразу запускаем пассивное лечение, если есть сахар
         hub.passiveHeal(this);
         return;
       }
@@ -97,11 +96,9 @@ export class Tree {
     } else if (hub.defenseActive && hub.infectionLevel <= 0.2) {
       hub.deactivateDefense();
     }
-    // Активное лечение (если защита активна)
     if (hub.defenseActive) {
       hub.healNearbyCells(this);
     } else {
-      // Пассивное лечение каждый тик, когда нет активной защиты, но есть ресурсы
       hub.passiveHeal(this);
     }
   }

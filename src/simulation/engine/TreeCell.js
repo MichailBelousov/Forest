@@ -16,11 +16,11 @@ export class TreeCell {
 
   consume() {
     if (!this.alive) return;
-    const waterNeed = 0.8;   // было 1.0
-    const sugarNeed = 0.8;   // было 1.0
+    const waterNeed = 0.8;   
+    const sugarNeed = 0.8;   
     const extra = this.infected ? 0.3 : 0.0;
-    this.water -= waterNeed + extra * 0.1;   // заражение +0.1 воды
-    this.sugar -= sugarNeed + extra * 0.3;   // заражение +0.3 сахара
+    this.water -= waterNeed + extra * 0.1;  
+    this.sugar -= sugarNeed + extra * 0.3;  
     if (this.water < 0.2 || this.sugar < 0.2) {
       this.alive = false;
     }
