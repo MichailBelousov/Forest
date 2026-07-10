@@ -73,9 +73,9 @@ export class Tree {
     }
     return neighbors;
   }
-
   updateDefense() {
     const hub = this.hub;
+    hub.updateCleanseTimer();
     if (hub.infectionLevel > 0.7) {
       hub.emergencyDefoliation(this, false);
       hub.deactivateDefense();
@@ -100,6 +100,10 @@ export class Tree {
       hub.healNearbyCells(this);
     } else {
       hub.passiveHeal(this);
+    }
+
+    if (hub.deepCleanseTimer === 0 && hub.infectionLevel < 0.1 && !hub.defenseActive) {
+      hub.deepCleanse(this);
     }
   }
 

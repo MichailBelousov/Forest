@@ -1,4 +1,3 @@
-
 export class Hub {
   constructor(x, y) {
     this.x = x;
@@ -9,6 +8,7 @@ export class Hub {
     this.resistance = 0.1;
     this.generosity = 0.3;
     this.defenseActive = false;
+    this.deepCleanseTimer = -1;
   }
 
   receiveSurplus(water, sugar) {
@@ -77,6 +77,8 @@ export class Hub {
       cell.infected = false;
     });
     tree.cells = tree.cells.filter(c => c.alive);
+
+    this.deepCleanseTimer = 10;
     return cellsToKill.length;
   }
 
@@ -96,7 +98,8 @@ export class Hub {
   }
 
   passiveHeal(tree) {
-    const costPerCell = 0.1;
+    const costPerCell = 0.02;
+    const maxCells = 16;
     const nearbyInfected = tree.cells.filter(c =>
       c.alive && c.infected &&
       Math.hypot(c.x - this.x, c.y - this.y) <= 1.5
@@ -106,7 +109,7 @@ export class Hub {
       [nearbyInfected[i], nearbyInfected[j]] = [nearbyInfected[j], nearbyInfected[i]];
     }
     let healed = 0;
-    for (let i = 0; i < nearbyInfected.length && healed < 2; i++) {
+    for (let i = 0; i < nearbyInfected.length && healed < maxCells; i++) {
       if (this.sugarStorage >= costPerCell) {
         this.sugarStorage -= costPerCell;
         nearbyInfected[i].infected = false;
@@ -116,6 +119,25 @@ export class Hub {
       }
     }
     return healed;
+  }
+
+  deepCleanse(tree) {
+    if (this.deepCleanseTimer !== 0) return;
+    const cost = 0.5;
+    if (this.sugarStorage < cost) return;
+    const infectedCells = tree.cells.filter(c => c.alive && c.infected);
+    if (infectedCells.length === 0) {
+      this.deepCleanseTimer = -1;
+      return;
+    }
+    this.sugarStorage -= cost;
+    infectedCells.forEach(c => c.infected = false);
+    this.deepCleanseTimer = -1; 
+  }
+  updateCleanseTimer() {
+    if (this.deepCleanseTimer > 0) {
+      this.deepCleanseTimer--;
+    }
   }
 
   shareExcess(generosity) {

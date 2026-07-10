@@ -61,6 +61,7 @@ export class World {
     this.fungusNetwork = new FungusNetwork();
     this.fungusNetwork.setGrid(this.grid);
     this.parasiteManager = new ParasiteManager(this);
+    this.allowRecurringOutbreaks = false;
   }
 
   isCellFree(x, y) {

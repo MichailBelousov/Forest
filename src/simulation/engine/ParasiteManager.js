@@ -11,13 +11,18 @@ export class ParasiteManager {
     if (!allHubsConnected) return;
 
     const infectedTrees = this.world.trees.filter(t => t.hub.infectionLevel > 0);
-    if (infectedTrees.length === 0 && !this.initialOutbreakHappened) {
-      if (Math.random() < 0.002) {
-        this.triggerInitialOutbreak();
+
+    if (infectedTrees.length === 0) {
+      if (!this.initialOutbreakHappened) {
+        if (Math.random() < 0.02) {
+          this.triggerInitialOutbreak();
+        }
+      }
+      else if (this.world.allowRecurringOutbreaks) {
+        this.initialOutbreakHappened = false;
       }
       return;
     }
-
     this.internalSpread();
     this.canalTransmission();
     this.moveCanalSpores();

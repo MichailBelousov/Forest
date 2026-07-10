@@ -20,11 +20,22 @@ function simulationReducer(state, action) {
     }
     return state;
   }
+
+  if (action.type === 'TOGGLE_RECURRING') {
+    const newValue = !state.allowRecurringOutbreaks;
+    state.world.allowRecurringOutbreaks = newValue;
+    return { ...state, allowRecurringOutbreaks: newValue };
+  }
+
   return state;
 }
 
 function Simulation() {
-  const [state, dispatch] = useReducer(simulationReducer, null, createInitialState);
+  const initial = createInitialState();
+  const [state, dispatch] = useReducer(simulationReducer, {
+    ...initial,
+    allowRecurringOutbreaks: initial.world.allowRecurringOutbreaks,
+  });
   const [running, setRunning] = useState(false);
 
   useEffect(() => {
@@ -36,7 +47,12 @@ function Simulation() {
   return (
     <div>
       <Canvas snapshot={state.snapshot} />
-      <Controls running={running} setRunning={setRunning} />
+      <Controls
+        running={running}
+        setRunning={setRunning}
+        allowRecurring={state.allowRecurringOutbreaks}
+        onToggleRecurring={() => dispatch({ type: 'TOGGLE_RECURRING' })}
+      />
     </div>
   );
 }
