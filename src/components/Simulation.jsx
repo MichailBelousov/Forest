@@ -2,6 +2,8 @@ import { useReducer, useEffect, useState } from 'react';
 import { createInitialState } from '../simulation/state';
 import Canvas from './Canvas';
 import Controls from './Controls';
+import Stats from './Stats';
+import Legend from './Legend';
 
 function simulationReducer(state, action) {
   if (action.type === 'TICK') {
@@ -45,16 +47,54 @@ function Simulation() {
   }, [running]);
 
   return (
-    <div>
-      <Canvas snapshot={state.snapshot} />
-      <Controls
-        running={running}
-        setRunning={setRunning}
-        allowRecurring={state.allowRecurringOutbreaks}
-        onToggleRecurring={() => dispatch({ type: 'TOGGLE_RECURRING' })}
-      />
+    <div style={styles.wrapper}>
+      <h1 style={styles.header}>🌲 Подземная паутина 🍄</h1>
+      <div style={styles.layout}>
+        <Canvas snapshot={state.snapshot} />
+        <div style={styles.sidebar}>
+          <Controls
+            running={running}
+            setRunning={setRunning}
+            allowRecurring={state.allowRecurringOutbreaks}
+            onToggleRecurring={() => dispatch({ type: 'TOGGLE_RECURRING' })}
+          />
+          <Stats snapshot={state.snapshot} allowRecurring={state.allowRecurringOutbreaks} />
+          <Legend />
+        </div>
+      </div>
     </div>
   );
 }
+
+const styles = {
+  wrapper: {
+    minHeight: '100vh',
+    backgroundColor: '#1a1a2e',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    padding: '20px',
+    fontFamily: 'monospace',
+    color: '#ecf0f1',
+  },
+  header: {
+    fontSize: '28px',
+    margin: '0 0 20px 0',
+    textShadow: '0 2px 4px rgba(0,0,0,0.5)',
+  },
+  layout: {
+    display: 'flex',
+    gap: '20px',
+    alignItems: 'flex-start',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+  },
+  sidebar: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '16px',
+    maxWidth: '250px',
+  },
+};
 
 export default Simulation;

@@ -109,3 +109,19 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #1a1a2e;
+  font-family: 'Courier New', monospace;
+}
+
+button:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  transition: all 0.2s;
+}
+
+button:active {
+  transform: translateY(0);
+}

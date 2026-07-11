@@ -29,7 +29,6 @@ export class FungusNetwork {
   distributeResources() {
     if (this.connectedHubs.size === 0) return;
     const hubs = Array.from(this.connectedHubs);
-    // Равномерное распределение (можно усложнить весами каналов)
     const waterPerHub = this.resourcePool.water / hubs.length;
     const sugarPerHub = this.resourcePool.sugar / hubs.length;
     hubs.forEach(hub => {

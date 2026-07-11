@@ -26,20 +26,45 @@ function Canvas({ snapshot }) {
   }, [snapshot, width, height, showFungus]);
 
   return (
-    <div>
-      <canvas ref={canvasRef} width={width} height={height} />
-      <div style={{ marginTop: 4 }}>
-        <label>
+    <div style={styles.container}>
+      <canvas
+        ref={canvasRef}
+        width={width}
+        height={height}
+        style={styles.canvas}
+      />
+      <div style={styles.checkbox}>
+        <label style={{ color: '#ecf0f1', fontSize: '13px', fontFamily: 'monospace' }}>
           <input
             type="checkbox"
             checked={showFungus}
             onChange={(e) => setShowFungus(e.target.checked)}
           />
-          Показать грибницу
+          {' '}Показать грибницу
         </label>
       </div>
     </div>
   );
 }
+
+const styles = {
+  container: {
+    display: 'inline-block',
+    backgroundColor: '#1a1a2e',
+    borderRadius: '8px',
+    padding: '10px',
+    boxShadow: '0 8px 16px rgba(0,0,0,0.5)',
+    border: '1px solid #3d3d5c',
+  },
+  canvas: {
+    display: 'block',
+    borderRadius: '4px',
+    backgroundColor: '#000',
+  },
+  checkbox: {
+    marginTop: '8px',
+    textAlign: 'center',
+  },
+};
 
 export default Canvas;
