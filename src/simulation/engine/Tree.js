@@ -76,13 +76,13 @@ export class Tree {
   updateDefense() {
     const hub = this.hub;
     hub.updateCleanseTimer();
-    if (hub.infectionLevel > 0.7) {
+    if (hub.infectionLevel > 0.8) {
       hub.emergencyDefoliation(this, false);
       hub.deactivateDefense();
       hub.infectionLevel = Math.min(hub.infectionLevel, 0.3);
       return;
     }
-    if (hub.infectionLevel > 0.4) {
+    if (hub.infectionLevel > 0.5) {
       const removed = hub.emergencyDefoliation(this, true);
       if (removed > 0) {
         hub.deactivateDefense();

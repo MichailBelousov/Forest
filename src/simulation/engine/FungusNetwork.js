@@ -40,11 +40,19 @@ export class FungusNetwork {
 
   consumeSugarFromHubs() {
     const hubs = Array.from(this.connectedHubs);
+    if (hubs.length === 0) return;
+    let totalLength = 0;
+    for (const channel of this.channels) {
+        totalLength += this.calculateEffectiveLength(channel.path);
+    }
+    const ratePerCell = 0.01;
+    const totalCost = totalLength * ratePerCell;
+    const costPerHub = totalCost / hubs.length;
     hubs.forEach(hub => {
-      const taken = Math.min(0.02, hub.sugarStorage); 
-      hub.sugarStorage -= taken;
+        const actualDeduction = Math.min(costPerHub, hub.sugarStorage);
+        hub.sugarStorage -= actualDeduction;
     });
-  }
+}
 
   update(allHubs, currentTick) {
     this.allHubs = allHubs;
