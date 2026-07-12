@@ -1,3 +1,5 @@
+// src/simulation/engine/ParasiteManager.js
+
 export class ParasiteManager {
   constructor(world) {
     this.world = world;
@@ -17,12 +19,12 @@ export class ParasiteManager {
         if (Math.random() < 0.02) {
           this.triggerInitialOutbreak();
         }
-      }
-      else if (this.world.allowRecurringOutbreaks) {
+      } else if (this.world.allowRecurringOutbreaks) {
         this.initialOutbreakHappened = false;
       }
       return;
     }
+
     this.internalSpread();
     this.canalTransmission();
     this.moveCanalSpores();
@@ -36,15 +38,9 @@ export class ParasiteManager {
     if (!tree) return;
     const aliveCells = tree.cells.filter(c => c.alive);
     if (aliveCells.length === 0) return;
-    const fraction = 0.3 + Math.random() * 0.3;
-    const countToInfect = Math.max(1, Math.floor(aliveCells.length * fraction));
-    for (let i = aliveCells.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [aliveCells[i], aliveCells[j]] = [aliveCells[j], aliveCells[i]];
-    }
-    for (let i = 0; i < countToInfect; i++) {
-      aliveCells[i].infected = true;
-    }
+    const randomCell = aliveCells[Math.floor(Math.random() * aliveCells.length)];
+    randomCell.infected = true;
+
     this.initialOutbreakHappened = true;
     this.updateInfectionLevels();
   }
